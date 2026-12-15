@@ -10,7 +10,7 @@
     return null;
   };
   let n = 0;
-  for (const ed of document.querySelectorAll('div[contenteditable="true"][role="textbox"]')) {
+  for (const ed of document.querySelectorAll('div[contenteditable="true"][g_editable="true"]')) {
     for (const a of ed.querySelectorAll('a[href]')) {
       const o = dec(a.getAttribute('href'));
       if (o) { a.setAttribute('href', o); if (a.textContent.includes('google.com/url')) a.textContent = o; n++; }
@@ -19,7 +19,7 @@
     while (w.nextNode()) ns.push(w.currentNode);
     for (const t of ns) {
       const r = t.nodeValue.replace(/https:\/\/www\.google\.com\/url\?q=([^&\s]+)&source=gmail&ust=\d+&sa=E/g,
-        (m, q) => { n++; return decodeURIComponent(q); });
+        (m, q) => { try { q = decodeURIComponent(q); } catch (e) { return m; } n++; return q; });
       if (r !== t.nodeValue) t.nodeValue = r;
     }
     ed.dispatchEvent(new InputEvent('input', { bubbles: true }));

@@ -28,9 +28,10 @@ The only reliable fix is to change the links in the Gmail web editor and send fr
    `window.gclSendDrafts`.
 5. **Run it**:
    ```js
-   gclSendDrafts({ drafts: [{draftId:'r-...', messageId:'1a27...'}], subject: /your pattern/, confirm: false })
+   gclSendDrafts({ drafts: [{draftId:'r-...', messageId:'1a27...'}], subject: /your pattern/ })
    ```
-   Use `confirm: false` only after the user has already said yes in the chat.
+   Run it only after the user has already said yes in the chat. (`confirm: true` adds a
+   browser confirm dialog, which blocks browser-automation tools: do not use it there.)
    It opens each draft, fixes the links, checks that no wrapped link is left, clicks Send,
    and returns `{ sent, skipped }`.
 6. **Check the result**: report `sent` and `skipped` to the user. Read one sent message back
@@ -45,5 +46,8 @@ send it by hand), run `scripts/fix-links.js` in the page.
   links again.
 - Do not read a draft back with `get_draft` and write that content into a new draft: the
   wrapped links would become permanent.
+- The body is the editor with `g_editable="true"`. The compose window has other
+  `role="textbox"` fields (Gemini "help me write"); using one of those sends the draft
+  with its links still wrapped.
 - Gmail's page layout can change. If a draft cannot be opened or the Send button is not
   found, the script skips it and says why; nothing is sent by guess.
