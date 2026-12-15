@@ -1,4 +1,4 @@
-# gmail-clean-links: a Claude Skill
+# claude-skill-gmail-clean-links
 
 A small [Claude Skill](https://code.claude.com/docs/en/skills) for [Claude Code](https://code.claude.com/docs/en/overview), plus two browser scripts, for one annoying problem:
 when you make or send Gmail messages through the Gmail API or a Gmail MCP connector,
@@ -12,10 +12,10 @@ After about a day, readers who click see Google's "redirect notice" page.
 ## Install the skill
 
 ```
-git clone https://github.com/satoru-net/gmail-clean-links ~/.claude/skills/gmail-clean-links
+git clone https://github.com/satoru-net/claude-skill-gmail-clean-links ~/.claude/skills/gmail-clean-links
 ```
 
-Then ask Claude Code something like "send my drafts with clean links". Mirror: https://git.satoru.net/gmail-clean-links/source/
+Then ask Claude Code something like "send my drafts with clean links". Mirror: https://git.satoru.net/claude-skill-gmail-clean-links/source/
 
 Status: experimental. Gmail's page layout can change at any time.
 
